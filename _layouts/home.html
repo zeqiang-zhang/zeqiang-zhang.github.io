@@ -37,6 +37,7 @@ layout: base
 {%- endif %}
 
 {%- assign selected = site.publications | where: "selected", true | sort: "date" | reverse %}
+{%- include site/pubs-by-role.html pubs=selected %}
 {%- if selected.size > 0 %}
 <section class="section">
   <div class="section-head">
@@ -45,9 +46,9 @@ layout: base
   </div>
   {%- assign marks = "" %}
   <div class="pub-list">
-    {%- for p in selected %}
+    {%- for p in pubs_ordered %}
     {%- assign marks = p.authors | join: "" | append: marks %}
-    {% include site/pub.html pub=p lang=lang year=true %}
+    {% include site/pub.html pub=p lang=lang year=true compact=true %}
     {%- endfor %}
   </div>
   {%- if marks contains "†" or marks contains "*" %}

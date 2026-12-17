@@ -1,0 +1,32 @@
+{%- comment -%}
+  Splits include.pubs by the site owner's role, keeping the input order within each list:
+    pubs_first    – first author, or co-first author (marked †)
+    pubs_corr     – corresponding author (marked *), not first
+    pubs_other    – all other papers
+    pubs_ordered  – the three lists joined in that order
+  Like _includes/group-by-array, it assigns these variables for the caller to use.
+{%- endcomment -%}
+{%- assign pubs_first = "" | split: "" -%}
+{%- assign pubs_corr = "" | split: "" -%}
+{%- assign pubs_other = "" | split: "" -%}
+{%- for __pub in include.pubs -%}
+  {%- assign __role = "other" -%}
+  {%- for __author in __pub.authors -%}
+    {%- assign __name = __author | remove: "†" | remove: "*" | strip -%}
+    {%- if __name == site.author.name -%}
+      {%- if forloop.first or __author contains "†" -%}
+        {%- assign __role = "first" -%}
+      {%- elsif __author contains "*" -%}
+        {%- assign __role = "corr" -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if __role == "first" -%}
+    {%- assign pubs_first = pubs_first | push: __pub -%}
+  {%- elsif __role == "corr" -%}
+    {%- assign pubs_corr = pubs_corr | push: __pub -%}
+  {%- else -%}
+    {%- assign pubs_other = pubs_other | push: __pub -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign pubs_ordered = pubs_first | concat: pubs_corr | concat: pubs_other -%}

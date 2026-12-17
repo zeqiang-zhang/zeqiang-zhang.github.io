@@ -2,7 +2,8 @@
   One publication entry.
   include.pub   – a document from site.publications
   include.lang  – "en" | "zh" (UI labels only)
-  include.year  – true: show the year under the venue tag and hide the full venue line (home page)
+  include.year     – true: show the year under the venue tag
+  include.compact  – true: hide the full venue line (home page)
 {%- endcomment -%}
 {%- assign p = include.pub -%}
 {%- assign lang = include.lang | default: "en" -%}
@@ -17,7 +18,7 @@
   <div class="pub-body">
     <h3 class="pub-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
     <p class="pub-authors">{% include site/authors.html authors=p.authors %}</p>
-    {%- unless include.year %}
+    {%- unless include.compact %}
     <p class="pub-venue"><em>{{ p.venue }}</em>{% if p.volume %}, {{ p.volume }}{% endif %}</p>
     {%- endunless %}
     <div class="pub-links">
