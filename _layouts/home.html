@@ -48,7 +48,7 @@ layout: base
   <div class="pub-list">
     {%- for p in pubs_ordered %}
     {%- assign marks = p.authors | join: "" | append: marks %}
-    {% include site/pub.html pub=p lang=lang year=true compact=true %}
+    {% include site/pub.html pub=p lang=lang year=true %}
     {%- endfor %}
   </div>
   {%- if marks contains "†" or marks contains "*" %}

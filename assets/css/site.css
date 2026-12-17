@@ -353,8 +353,8 @@ html[lang="zh-CN"] .page-title { letter-spacing: .14em; }
 .pub-abstract p { margin: 0 0 .8em; }
 .pub-abstract p:last-child { margin-bottom: 0; }
 
-.pub-group:first-of-type .pub-group-title { margin-top: 36px; }
-.pub-group-title {
+.year-group:first-of-type .year { margin-top: 36px; }
+.year {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -363,11 +363,9 @@ html[lang="zh-CN"] .page-title { letter-spacing: .14em; }
   font-size: 12px;
   font-weight: 500;
   letter-spacing: .2em;
-  text-transform: uppercase;
   color: var(--ink);
 }
-.pub-group-title:lang(zh) { font-size: 13px; letter-spacing: .18em; }
-.pub-group-title::after { content: ""; flex: 1; height: 1px; background: var(--rule-strong); }
+.year::after { content: ""; flex: 1; height: 1px; background: var(--rule-strong); }
 
 
 /* ---------- Single publication page ---------- */

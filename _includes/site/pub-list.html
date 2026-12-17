@@ -1,6 +1,6 @@
 {%- comment -%}
-  All publications, in three groups: first author, then corresponding author, then the rest.
-  Newest first within each group.
+  All publications, grouped by year (newest year first). Within a year: first-author papers,
+  then corresponding-author papers, then the rest, each newest first.
 {%- endcomment -%}
 {%- assign lang = include.lang | default: "en" -%}
 {%- assign t = site.data.i18n[lang] -%}
@@ -8,25 +8,15 @@
   {%- if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}">{{ t.scholar }}</a><span class="dot" aria-hidden="true">·</span>{% endif -%}
   {{ t.legend }}
 </p>
-{%- assign pubs = site.publications | sort: "date" | reverse -%}
-{%- include site/pubs-by-role.html pubs=pubs -%}
-{%- assign groups = "first,corr,other" | split: "," -%}
-{%- for g in groups -%}
-  {%- if g == "first" -%}
-    {%- assign group_pubs = pubs_first -%}{%- assign group_title = t.group_first -%}
-  {%- elsif g == "corr" -%}
-    {%- assign group_pubs = pubs_corr -%}{%- assign group_title = t.group_corresponding -%}
-  {%- else -%}
-    {%- assign group_pubs = pubs_other -%}{%- assign group_title = t.group_other -%}
-  {%- endif -%}
-  {%- if group_pubs.size > 0 %}
-<section class="pub-group">
-  <h2 class="pub-group-title">{{ group_title }}</h2>
+{%- assign years = site.publications | sort: "date" | reverse | group_by_exp: "pub", "pub.date | date: '%Y'" -%}
+{%- for year in years -%}
+  {%- include site/pubs-by-role.html pubs=year.items %}
+<section class="year-group">
+  <h2 class="year">{{ year.name }}</h2>
   <div class="pub-list">
-    {%- for p in group_pubs %}
-    {% include site/pub.html pub=p lang=lang year=true %}
+    {%- for p in pubs_ordered %}
+    {% include site/pub.html pub=p lang=lang %}
     {%- endfor %}
   </div>
 </section>
-  {%- endif -%}
 {%- endfor -%}
