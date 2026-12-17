@@ -8,7 +8,7 @@ authors: ["Zhuang Li", "Zeqiang Zhang", "Nuwen Xu", "Feng Gao", "Biao Li"]
 venue: "Rock Mechanics and Rock Engineering"
 venue_short: "RMRE"
 cv: "coauthor"
-cv_rank: 6
+cv_rank: 7
 cv_zh: "Rock Mechanics and Rock Engineering，<strong>SCI检索</strong>，JCR Q1，IF 6.6"
 paperurl: 'https://link.springer.com/article/10.1007/s00603-025-05239-4'
 ---

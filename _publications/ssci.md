@@ -8,7 +8,7 @@ authors: ["Ruxin Chen", "Zeqiang Zhang"]
 venue: "IEEE Symposium on Computational Intelligence for Financial Engineering and Economics (CiFer)"
 venue_short: "IEEE CiFer"
 cv: "coauthor"
-cv_rank: 7
+cv_rank: 8
 cv_zh: "2025 IEEE Symposium on Computational Intelligence for Financial Engineering and Economics (CiFer)，CPCI检索会议，CORE C"
 teaser: "/images/ssci.jpg"
 paperurl: 'https://ieeexplore.ieee.org/document/10975741'
